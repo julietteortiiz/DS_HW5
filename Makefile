@@ -1,4 +1,7 @@
-census:
+census_og:
+	python3 run_NB.py -r data/1994_census_cleaned_train.csv -e data/1994_census_cleaned_test.csv
+
+census_corrected:
 	python3 run_NB.py -r data/1994_census_cleaned_corrected_train.csv -e data/1994_census_cleaned_corrected_test.csv
 
 zoo:

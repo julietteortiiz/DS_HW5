@@ -28,18 +28,27 @@ class NaiveBayes:
         self.log_class = []
         self.log_feature = dict()
         self.N_k = dict()
+        self.range_k = []
 
-        for feature in partition.F:
+        #check if K > 0
+        if self.partition.K <= 0:
+            raise ValueError("k less than 0")
+        
+        for feature, vals in self.partition.F.items():
+            if len(vals) == 0:
+                raise ValueError("empty feature domain")
+        
+
+        for feature in self.partition.F:
             self.log_feature[feature] = dict()
-            for val in partition.F.get(feature):
+            for val in self.partition.F.get(feature):
                 self.log_feature[feature][val] = list()
  
-
-        for k in range(partition.K):
+        for k in range(self.partition.K):
             self.N_k[k] = self.count_class(k)
             self.log_class.append(self.log_prob_class(k))
-            for feature in partition.F:
-                vals = partition.F.get(feature)
+            for feature in self.partition.F:
+                vals = self.partition.F.get(feature)
                 for val in vals:
                     likelihood = self.log_prob(feature, val, k)
                     self.log_feature[feature][val].append(likelihood)
@@ -48,10 +57,12 @@ class NaiveBayes:
         """Return the training count of feature=val within class k."""
         count = 0
 
+
         for example in self.partition.data:
             if int(example.label) == k:       
                 if example.features.get(feature) == val:
                     count = count + 1
+        
         return count
         
     def count_class(self, k: int) -> int:
@@ -59,8 +70,10 @@ class NaiveBayes:
         count = 0
 
         for example in self.partition.data:
-                    if int(example.label) == k:  
-                         count = count + 1 
+            if int(example.label) not in range(self.partition.K):
+                raise ValueError("label not in k")
+            if int(example.label) == k:  
+                count = count + 1 
 
         return count
 

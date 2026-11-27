@@ -220,6 +220,14 @@ def main(argv: Optional[list[str]] = None) -> None:
     model = NaiveBayes(train)
     y_true = [example.label for example in test.data]
     y_pred = model.predict([example.features for example in test.data])
+    male = 0
+    female = 0
+    for example in test.data:
+        if example.label == 1:
+            female += 1
+        else:
+            male += 1
+    print("test male: " + str(male) + " female: " + str(female))
     matrix = confusion_matrix(y_true, y_pred, train.K)
     correct = sum(matrix[k][k] for k in range(train.K))
     print(f"Accuracy: {accuracy(y_true, y_pred):.6f} ({correct} out of {test.n} correct)")
